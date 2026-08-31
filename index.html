@@ -105,7 +105,7 @@ h1{text-align:center;}
 <p id="score"></p>
 
 <button id="restart" onclick="location.reload()">🔄 फिर से शुरू करें</button>
-
+<button id="share" onclick="shareQuiz()">📤 Quiz शेयर करें</button>
 </div>
 
 <script>
@@ -331,7 +331,20 @@ document.getElementById("score").innerText=
 }
 
 }
+function shareQuiz(){
+    const shareData = {
+        title: "SSC Champion - Mock Test",
+        text: "SSC Maths, Reasoning और GK/GS Mock Test दें!",
+        url: "https://sscchampion2026.github.io/ssc-champion/"
+    };
 
+    if(navigator.share){
+        navigator.share(shareData);
+    }else{
+        navigator.clipboard.writeText(shareData.url);
+        alert("वेबसाइट का लिंक कॉपी हो गया!");
+    }
+}
 </script>
 
 </body>

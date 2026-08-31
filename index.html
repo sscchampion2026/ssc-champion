@@ -269,6 +269,25 @@ nextQuestion();
 },1000);
 }
 
+function showQuestion(){
+
+answered=false;
+
+let q=currentQuestions[current];
+
+document.getElementById("question").innerText=
+"प्रश्न "+(current+1)+": "+q.q;
+
+let options=document.getElementById("options");
+options.innerHTML="";
+
+q.o.forEach(function(option){
+
+let button=document.createElement("button");
+
+button.innerText=option;
+button.className="option";
+
 button.onclick=function(){
 
 if(answered) return;
@@ -282,7 +301,6 @@ allButtons.forEach(function(btn){
 
 if(btn.innerText===q.a){
 btn.classList.add("correct");
-btn.innerText="✅ "+btn.innerText;
 }
 
 });
@@ -305,6 +323,7 @@ options.appendChild(button);
 });
 
 startTimer();
+
 }
 
 function nextQuestion(){
